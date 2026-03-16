@@ -30,6 +30,7 @@ mod ignore;
 mod insert;
 mod level;
 mod level_override;
+mod math;
 mod mc_fallback;
 mod namespace;
 mod numbering_property;

@@ -178,6 +178,8 @@ pub enum XMLElement {
     XAlign,
     Y,
     YAlign,
+    OMath,
+    OMathPara,
     Unsupported,
 }
 
@@ -432,6 +434,8 @@ impl FromStr for XMLElement {
             "y" => Ok(XMLElement::Y),
             "yAlign" => Ok(XMLElement::YAlign),
             "type" => Ok(XMLElement::Type),
+            "oMath" => Ok(XMLElement::OMath),
+            "oMathPara" => Ok(XMLElement::OMathPara),
             _ => Ok(XMLElement::Unsupported),
         }
     }

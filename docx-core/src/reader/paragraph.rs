@@ -23,6 +23,14 @@ impl ElementReader for Paragraph {
                     let e = XMLElement::from_str(&name.local_name).unwrap();
 
                     match e {
+                        XMLElement::OMath | XMLElement::OMathPara => {
+                            if let Ok(m) =
+                                math::read_math_raw_xml(r, &name, &attributes)
+                            {
+                                p = p.add_math(m);
+                            }
+                            continue;
+                        }
                         XMLElement::Run => {
                             let run = Run::read(r, &attributes)?;
                             p = p.add_run(run);

@@ -40,6 +40,7 @@ pub enum ParagraphChild {
     StructuredDataTag(Box<StructuredDataTag>),
     PageNum(Box<PageNum>),
     NumPages(Box<NumPages>),
+    Math(Box<MathXml>),
 }
 
 impl BuildXML for ParagraphChild {
@@ -59,6 +60,7 @@ impl BuildXML for ParagraphChild {
             ParagraphChild::StructuredDataTag(v) => v.build_to(stream),
             ParagraphChild::PageNum(v) => v.build_to(stream),
             ParagraphChild::NumPages(v) => v.build_to(stream),
+            ParagraphChild::Math(v) => v.build_to(stream),
         }
     }
 }
@@ -132,6 +134,12 @@ impl Serialize for ParagraphChild {
             ParagraphChild::NumPages(ref r) => {
                 let mut t = serializer.serialize_struct("NumPages", 2)?;
                 t.serialize_field("type", "numPages")?;
+                t.serialize_field("data", r)?;
+                t.end()
+            }
+            ParagraphChild::Math(ref r) => {
+                let mut t = serializer.serialize_struct("Math", 2)?;
+                t.serialize_field("type", "math")?;
                 t.serialize_field("data", r)?;
                 t.end()
             }
@@ -401,6 +409,11 @@ impl Paragraph {
 
     pub fn add_num_pages(mut self, p: NumPages) -> Self {
         self.children.push(ParagraphChild::NumPages(Box::new(p)));
+        self
+    }
+
+    pub fn add_math(mut self, m: MathXml) -> Self {
+        self.children.push(ParagraphChild::Math(Box::new(m)));
         self
     }
 
